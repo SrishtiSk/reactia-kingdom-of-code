@@ -1,0 +1,145 @@
+.profile-card{
+    position: fixed;
+    top:1rem;
+    right:1rem;
+    width:280px;
+    background: var(--surface);
+    border-radius: var(--radius-lg);
+    padding:1.5rem;
+    box-shadow: var(--shadow-lg);
+    border:1px solid var(--border-color);
+    z-index:1000;
+    backdrop-filter: blur(10px);
+}
+.profile-avatar{
+    font-size: 2.5rem;
+    text-align: center;
+    margin-bottom: 1rem;
+}
+.profile-name{
+    font-size: 1.125rem;
+    font-weight: 600;
+    color:var(--text-primary);
+    margin-bottom: 0.25rem;
+    text-align:center;
+}
+
+.profile-level{
+    font-size:0.875rem;
+    text-align:center;
+    color:var(--text-secondary);
+    margin-bottom: 1rem;
+    padding:0.25rem 0.75rem;
+    background:var(--primary-color);
+    color:white;
+    border-radius: var(--radius-sm);
+    display: inline-block;
+    width:100%;
+    box-sizing: border-box;
+}
+.profile-stats{
+    display: flex;
+    gap:1rem;
+    margin-bottom: 1rem;
+}
+
+.stat{
+    flex:1;
+    text-align: center;
+    padding:0.75rem;
+    background:var(--background);
+    border-radius: var(--radius-md);
+}
+
+.stat-value{
+    display: block;
+    font-size:1.5rem;
+    font-weight:700;
+    color:var(--primary-color);
+    line-height: 1;
+}
+
+.stat-label{
+    display: block;
+    font-size: 0.75rem;
+    color: var(--text-secondary);
+    margin-top: 0.25rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.profile-progress{
+    margin-bottom:1rem;
+}
+
+.progress-info {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.5rem;
+  font-size: 0.875rem;
+}
+
+.progress-info span:first-child {
+  color: var(--text-primary);
+  font-weight: 500;
+}
+.progress-info span:last-child {
+  color: var(--primary-color);
+  font-weight: 600;
+}
+.islands-mini-progress {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+.islands-mini-progress {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.mini-progress-label {
+  font-size: 0.625rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  width: 35px;
+  text-align: left;
+}
+
+.mini-progress-bar {
+  flex: 1;
+  height: 4px;
+  background: var(--border-color);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+}
+
+.mini-progress-fill {
+  height: 100%;
+  transition: width 0.3s ease;
+  border-radius: var(--radius-sm);
+}
+
+.mini-progress-text {
+  font-size: 0.625rem;
+  color: var(--text-secondary);
+  width: 30px;
+  text-align: right;
+}
+
+@media(max-width:768px){
+    .profile-card{
+        position: static;
+        width:100%;
+        margin-bottom:1rem;
+        top:auto;
+        right:auto;
+    }
+}
+
+.profile-card:hover{
+    box-shadow: var(--shadow-xl);
+    transform: translateY(-2px);
+    transition: var(--transition);
+}

@@ -1,0 +1,186 @@
+.island{
+    position: relative;
+    background: var(--surface);
+    border-radius: var(--radius-xl);
+    padding:2rem;
+    cursor:pointer;
+    transition: all 0.3s ease;
+    border: 2px solid var(--border-color);
+    overflow: hidden;
+    min-height:280px;
+    display: flex;
+    flex-direction: column;
+    border-top: 4px solid var(--island-color);
+}
+
+.island:before{
+    content:'';
+    position: absolute;
+    top:0;
+    left:0;
+    right:0;
+    height:4px;
+    background: var(--island-color);
+    opacity: 0.8;
+}
+
+.island:hover{
+    transform: translateY(-8px);
+    box-shadow: var(--shadow-lg);
+    border-color: var(--island-color);
+}
+
+.island:hover::before{
+    height:6px;
+    opacity: 1;
+}
+
+.island-content{
+    position: relative;
+    z-index:2;
+    height:100%;
+    display: flex;
+    flex-direction: column;
+}
+.island-icon{
+    font-size: 3rem;
+    text-align: center;
+    margin-bottom: 1rem;
+    filter: drop-shadow(0 2px 4px rgba(0,0,0,0.1));
+}
+
+.island-info{
+    flex:1;
+    text-align: center;
+    margin-bottom: 1.5rem;
+}
+
+.island-name{
+    font-size: 1.5rem;
+    font-weight: 700;
+    color:var(--text-primary);
+    margin-bottom: 0.75rem;
+}
+.island-description{
+    font-size: 0.875rem;
+    color:var(--text-secondary);
+    line-height: 1.5;
+}
+.island-progress{
+    margin-top:auto;
+}
+
+.progress-bar{
+    width:100%;
+    height:8px;
+    background: var(--border-color);
+    border-radius: var(--radius-sm);
+    overflow: hidden;
+    margin-bottom: 0.5rem;
+}
+.progress-fill{
+    height:100%;
+    background: linear-gradient(90deg, var(--island-color), color-mix(in srgb, var(--island-color) 70%, white));
+    transition: width 0.5s ease;
+    border-radius: var(--radius-sm);
+}
+.progress-text{
+    font-size: 0.875rem;
+    font-weight: 600;
+    color:var(--island-color);
+    text-align: center;
+    display: block;
+}
+
+.island-stats{
+    text-align: center;
+}
+
+.villages-count{
+    font-size:0.75rem;
+    color:var(--text-secondary);
+    background: var(--background);
+    padding: 0.25rem 0.75rem;
+    border-radius: var(--radius-sm);
+    display: inline-block;
+}
+
+.completion-badge, .start-badge{
+    position: absolute;
+    top:1rem;
+    right:1rem;
+    padding:0.375rem 0.75rem;
+    border-radius: var(--radius-md);
+    font-size: 0.75rem;
+    font-weight: 600;
+    z-index: 3;
+}
+
+.completion-badge{
+    background: var(--success-color);
+    color:white;
+    animation: pulse 2s infinite;
+}
+
+.start-badge{
+    background: var(--island-color);
+    color:white;
+}
+
+.island-bg-pattern{
+    position: absolute;
+    top:0; left:0; bottom:0; right:0;
+    opacity: 0.05;
+    background-image: radial-gradient(circle at 20% 80%, var(--island-color) 15%, transparent 15%),
+                    radial-gradient(circle at 80% 20%, var(--island-color) 15%, transparent 15%),
+                    radial-gradient(circle at 40% 40%, var(--island-color) 15%, transparent 15%);
+    background-size: 20px 20px;
+    z-index:1;
+
+}
+
+/* Dynamic style based of props */
+.island--completed{
+    background: linear-gradient(134deg, var(--surface) 0%, color-miz(in srgb, var(--success-color) 5%, var(--surface)) 100%);
+}
+
+.island--in-progress {
+  background: linear-gradient(135deg, var(--surface) 0%, color-mix(in srgb, var(--island-color) 3%, var(--surface)) 100%);
+}
+
+.island--not-started:hover .start-badge {
+  animation: bounce 1s infinite;
+}
+
+@keyframes pulse{
+    0%, 100%{
+        transform: scale(1);
+    }
+    50%{
+        transform: scale(1.05);
+    }
+}
+@keyframes bounce{
+    0%, 100%{
+        transform: translateY(0);
+    }
+    50%{
+        transform: translateY(-4px);
+    }
+}
+
+@media (max-width:768px){
+    .island{
+        padding: 1.5rem;
+        min-height:240px;
+    }
+    .island-icon{
+        font-size:2.5rem;
+    }
+    .island-name {
+    font-size: 1.25rem;
+    }
+    .island-description {
+        font-size: 0.8125rem;
+    }
+}
